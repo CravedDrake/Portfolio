@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amogh Bhandari</title>
+
+<!-- ============================================================
+     SEO / social. Replace the placeholder values marked TODO.
+     ============================================================ -->
+<meta name="description" content="Amogh Bhandari — web developer and drone pilot in Kathmandu, Nepal. Real-time multiplayer games, Next.js applications, aerial cinematography and land mapping.">
+<meta name="author" content="Amogh Bhandari">
+<link rel="canonical" href="https://amoghbhandari.com.np/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#070E0D">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amoghbhandari.com.np/">
+<meta property="og:title" content="Amogh Bhandari — Developer & Drone Pilot">
+<meta property="og:description" content="Real-time multiplayer games, Next.js applications, aerial cinematography and land mapping. Based in Kathmandu, Nepal.">
+<!-- TODO: add a 1200x630 preview image at /og.jpg -->
+<meta property="og:image" content="https://amoghbhandari.com.np/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070E0D'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%23E8A34A' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Amogh Bhandari",
+  "url": "https://amoghbhandari.com.np/",
+  "jobTitle": "Web Developer",
+  "address": { "@type": "PostalAddress", "addressLocality": "Kathmandu", "addressCountry": "NP" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Greenfield National College" },
+  "knowsLanguage": ["Nepali", "English", "Hindi"],
+  "knowsAbout": ["JavaScript", "React", "Next.js", "Node.js", "Java", "Firebase", "Drone cinematography", "Land mapping"],
+  "sameAs": ["https://github.com/CravedDrake"]
+}
+</script>
+
+<style>
+/* ============================================================
+   Amogh Bhandari — portfolio
+   Single file. No build step. Drop on any static host.
+   Visual direction: aerial survey instrument. Committed dark
+   theme, painted explicitly so it holds on any host ground.
+   ============================================================ */
+
+:root{
+  --ground:#070E0D;
+  --ground-2:#0B1614;
+  --surface:#0F1F1C;
+  --surface-2:#132824;
+  --line:#1E332F;
+  --line-bright:#2C4A44;
+  --text:#E9EFEC;
+  --muted:#8AA09A;
+  --dim:#5E7570;
+  --accent:#E8A34A;
+  --accent-dim:#B87F35;
+  --accent-soft:rgba(232,163,74,.12);
+  --data:#63C6B6;
+
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  --rail:126px;
+  --pad:clamp(20px,5vw,64px);
+  --maxw:1180px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--text);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+/* ---------- shared bits ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
+
+.eyebrow{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--dim);
+  margin:0;
+}
+.eyebrow b{color:var(--accent);font-weight:500}
+
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;font-weight:700}
+
+.section{padding-block:clamp(56px,7.5vw,96px);border-top:1px solid var(--line)}
+.section__head{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:16px 24px;
+  margin-bottom:clamp(32px,5vw,56px);
+}
+.section__head h2{
+  font-size:clamp(28px,4.2vw,44px);
+  font-variation-settings:"wdth" 112;
+  letter-spacing:-.015em;
+  line-height:1.05;
+}
+.section__note{
+  font-family:var(--mono);font-size:12px;color:var(--dim);
+  margin:0;margin-left:auto;letter-spacing:.04em;
+}
+
+/* ---------- instrument rail (desktop) ---------- */
+.rail{
+  position:fixed;left:0;top:0;bottom:0;width:var(--rail);
+  display:none;flex-direction:column;align-items:flex-start;
+  justify-content:center;gap:0;padding-left:26px;
+  border-right:1px solid var(--line);
+  background:var(--ground);
+  z-index:40;
+}
+.rail__track{position:relative;width:1px;background:var(--line);flex:1;margin-block:96px}
+.rail__fill{position:absolute;left:0;top:0;width:1px;background:var(--accent);height:0}
+.rail__tick{
+  position:absolute;left:0;transform:translateY(-50%);
+  display:flex;align-items:center;gap:8px;
+  text-decoration:none;white-space:nowrap;
+}
+.rail__tick::before{
+  content:"";width:7px;height:1px;background:var(--line-bright);flex:none;
+}
+.rail__tick span{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--dim);
+  white-space:nowrap;transition:color .2s ease;
+}
+.rail__tick:hover span,.rail__tick[aria-current="true"] span{color:var(--accent)}
+.rail__tick[aria-current="true"]::before{background:var(--accent);width:13px}
+.rail__mark{
+  position:absolute;left:0;top:0;transform:translate(-50%,-50%);
+  width:9px;height:9px;border:1px solid var(--accent);
+  background:var(--ground);border-radius:50%;
+}
+.rail__cap{
+  font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--dim);
+  writing-mode:vertical-rl;padding-block:18px;
+}
+.rail__cap--top{transform:rotate(180deg)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden}
+#topo{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero__veil{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(120% 90% at 18% 42%, rgba(7,14,13,.30) 0%, rgba(7,14,13,.80) 58%, var(--ground) 100%);
+}
+.hero__inner{position:relative;z-index:2;width:100%;padding-block:120px 72px}
+
+.hero__coords{
+  display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-bottom:28px;
+}
+.hero h1{
+  font-size:clamp(52px,12.5vw,152px);
+  font-variation-settings:"wdth" 118;
+  font-weight:800;
+  line-height:.88;
+  letter-spacing:-.035em;
+  margin-bottom:26px;
+}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln > i{display:block;font-style:normal;transform:translateY(105%)}
+.hero h1 .ln:last-child{color:var(--muted)}
+.hero__lede{
+  max-width:56ch;font-size:clamp(16px,1.9vw,19px);color:var(--muted);
+  margin:0 0 36px;
+}
+.hero__lede strong{color:var(--text);font-weight:500}
+
+.btnrow{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  padding:13px 20px;border:1px solid var(--line-bright);
+  text-decoration:none;color:var(--text);background:transparent;
+  transition:border-color .2s ease,color .2s ease,background .2s ease;
+}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn--solid{background:var(--accent);border-color:var(--accent);color:#0B1210;font-weight:500}
+.btn--solid:hover{background:var(--accent-dim);border-color:var(--accent-dim);color:#0B1210}
+.btn .arw{transition:transform .2s ease}
+.btn:hover .arw{transform:translateX(3px)}
+
+.readout{
+  position:relative;z-index:2;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(2,1fr);
+}
+.readout div{padding:16px 0;border-bottom:1px solid var(--line)}
+.readout dt{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+.readout dd{margin:0;font-family:var(--display);font-size:clamp(15px,2vw,18px);font-variation-settings:"wdth" 108;font-weight:600}
+.readout dd em{font-style:normal;color:var(--data)}
+
+/* ---------- work ---------- */
+.projects{display:flex;flex-direction:column}
+.proj{
+  display:grid;grid-template-columns:1fr;gap:20px;
+  padding:clamp(28px,3.6vw,40px) 0;
+  border-top:1px solid var(--line);
+}
+.proj:first-child{border-top:0;padding-top:0}
+.proj__idx{
+  font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.14em;
+}
+.proj__idx b{color:var(--accent);font-weight:500}
+.proj h3{
+  font-size:clamp(24px,3.4vw,34px);font-variation-settings:"wdth" 108;
+  letter-spacing:-.01em;line-height:1.12;margin-bottom:4px;
+}
+.proj__kicker{font-family:var(--mono);font-size:12px;color:var(--data);letter-spacing:.03em;margin:0 0 14px}
+.proj p{margin:0 0 16px;color:var(--muted);max-width:62ch}
+.proj p strong{color:var(--text);font-weight:500}
+
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 18px}
+.tags li{
+  font-family:var(--mono);font-size:11px;color:var(--muted);
+  border:1px solid var(--line);padding:4px 9px;letter-spacing:.03em;
+}
+.links{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.lnk{
+  font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-decoration:none;
+  color:var(--text);border-bottom:1px solid var(--line-bright);padding-bottom:2px;
+  transition:color .2s ease,border-color .2s ease;
+}
+.lnk:hover{color:var(--accent);border-color:var(--accent)}
+.lnk--off{color:var(--dim);border:0;cursor:default;padding-bottom:0}
+
+.proj__stat{
+  display:flex;flex-wrap:wrap;gap:10px 28px;
+  border-left:1px solid var(--accent);padding-left:16px;margin-bottom:18px;
+}
+.proj__stat div{min-width:88px}
+.proj__stat dt{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.proj__stat dd{margin:2px 0 0;font-family:var(--display);font-weight:700;font-size:19px;font-variation-settings:"wdth" 104}
+
+/* ---------- log (experience) ---------- */
+.log{display:flex;flex-direction:column}
+.log__row{
+  display:grid;grid-template-columns:1fr;gap:12px;
+  padding-block:clamp(24px,3.4vw,34px);border-top:1px solid var(--line);
+}
+.log__row:first-child{border-top:0;padding-top:0}
+.log__when{font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.06em}
+.log__row h3{font-size:clamp(19px,2.4vw,24px);font-variation-settings:"wdth" 106;margin-bottom:2px}
+.log__org{color:var(--data);font-family:var(--mono);font-size:12px;margin:0 0 12px;letter-spacing:.03em}
+.log__row ul{margin:0;padding-left:18px;color:var(--muted);max-width:64ch}
+.log__row li{margin-bottom:6px}
+.log__row li::marker{color:var(--accent-dim)}
+.chip{
+  display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);background:var(--accent-soft);
+  border:1px solid rgba(232,163,74,.28);padding:3px 8px;margin-left:10px;vertical-align:4px;
+}
+
+/* ---------- capability grid ---------- */
+.caps{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.cap{background:var(--ground);padding:22px}
+.cap h3{
+  font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--dim);margin-bottom:12px;
+}
+.cap ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 10px}
+.cap li{font-size:15px;color:var(--text)}
+.cap li::after{content:"·";color:var(--line-bright);margin-left:10px}
+.cap li:last-child::after{content:""}
+.cap p{margin:0;color:var(--muted);font-size:15px}
+
+/* ---------- education ---------- */
+.edu{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.edu__item{background:var(--ground);padding:22px 0}
+.edu__item h3{font-size:19px;font-variation-settings:"wdth" 104;margin-bottom:4px}
+.edu__item p{margin:0;color:var(--muted);font-size:15px}
+.edu__item .log__when{margin-bottom:8px;display:block}
+
+/* ---------- contact ---------- */
+.contact{border-top:1px solid var(--line);padding-block:clamp(72px,10vw,132px)}
+.contact h2{
+  font-size:clamp(34px,7vw,80px);font-variation-settings:"wdth" 116;font-weight:800;
+  line-height:.95;letter-spacing:-.03em;margin-bottom:22px;
+}
+.contact p{color:var(--muted);max-width:52ch;margin:0 0 32px;font-size:clamp(16px,1.9vw,18px)}
+.contact__links{display:flex;flex-wrap:wrap;gap:10px 14px}
+
+footer{border-top:1px solid var(--line);padding-block:26px}
+.foot{
+  display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;
+  font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.06em;
+}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (min-width:720px){
+  .readout{grid-template-columns:repeat(4,1fr);gap:0 28px}
+  .proj{grid-template-columns:150px 1fr;gap:28px}
+  .log__row{grid-template-columns:150px 1fr;gap:28px}
+  .caps{grid-template-columns:repeat(2,1fr)}
+  .edu{grid-template-columns:repeat(2,1fr);gap:28px;background:transparent}
+  .edu__item{padding:22px 0}
+}
+@media (min-width:1024px){
+  .rail{display:flex}
+  body{padding-left:var(--rail)}
+  .caps{grid-template-columns:repeat(3,1fr)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  .rv{opacity:1;transform:none}
+  .hero h1 .ln > i{transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ instrument rail ============ -->
+<nav class="rail" aria-label="Section navigation">
+  <span class="rail__cap rail__cap--top">AB</span>
+  <div class="rail__track" id="track">
+    <span class="rail__fill" id="fill"></span>
+    <span class="rail__mark" id="mark"></span>
+  </div>
+  <span class="rail__cap">27.71 N</span>
+</nav>
+
+<!-- ============ hero ============ -->
+<header class="hero" id="top">
+  <canvas id="topo" aria-hidden="true"></canvas>
+  <div class="hero__veil" aria-hidden="true"></div>
+
+  <div class="hero__inner wrap">
+    <div class="hero__coords">
+      <p class="eyebrow">27.7172&deg; N &nbsp;85.3240&deg; E &nbsp;&mdash;&nbsp; Kathmandu, Nepal</p>
+      <p class="eyebrow"><b>&#9679;</b> Available for internships</p>
+    </div>
+
+    <h1>
+      <span class="ln"><i>Amogh</i></span>
+      <span class="ln"><i>Bhandari</i></span>
+    </h1>
+
+    <p class="hero__lede">
+      I build things that run in a browser and fly things that map the ground.
+      <strong>Web developer</strong> working in JavaScript, React and Next.js, and a
+      <strong>professional drone pilot</strong> for aerial cinematography and land mapping.
+      Currently studying BCA in Kathmandu.
+    </p>
+
+    <div class="btnrow">
+      <a class="btn btn--solid" href="#work">Selected work <span class="arw">&rarr;</span></a>
+      <!-- TODO: upload your compiled CV as /amogh-bhandari-cv.pdf -->
+      <a class="btn" href="/amogh-bhandari-cv.pdf">Download CV</a>
+      <a class="btn" href="https://github.com/CravedDrake" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <dl class="readout rv">
+    <div><dt>Focus</dt><dd>Full-stack web</dd></div>
+    <div><dt>Stack</dt><dd><em>JS</em> / React / Next.js</dd></div>
+    <div><dt>Also flies</dt><dd>DJI &mdash; mapping &amp; film</dd></div>
+    <div><dt>Languages</dt><dd>Nepali, English, Hindi</dd></div>
+  </dl>
+</div>
+
+<!-- ============ work ============ -->
+<main>
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section__head rv">
+      <h2>Selected work</h2>
+      <p class="section__note">4 builds &middot; 2022&ndash;2026</p>
+    </div>
+
+    <div class="projects">
+
+      <article class="proj rv">
+        <p class="proj__idx"><b>01</b> &nbsp;/&nbsp; Shipped</p>
+        <div>
+          <h3>Ludo</h3>
+          <p class="proj__kicker">Real-time multiplayer board game</p>
+          <p>
+            Four people, four different devices, one board that stays in sync.
+            Players create a match and share a six-character room code &mdash; no install,
+            no login, no app store. The <strong>complete rules engine</strong> is written
+            in vanilla JavaScript: turn order, dice, token movement and capture, safe
+            squares and win conditions. Firebase listeners push every move to every
+            client, so the whole thing runs without a backend server of my own.
+            There's in-room chat and audio feedback for rolls and captures.
+          </p>
+          <dl class="proj__stat">
+            <div><dt>Players</dt><dd>4 live</dd></div>
+            <div><dt>Game logic</dt><dd>~2,200 LOC</dd></div>
+            <div><dt>Backend</dt><dd>Firebase RTDB</dd></div>
+          </dl>
+          <ul class="tags">
+            <li>JavaScript</li><li>Firebase Realtime DB</li><li>HTML5</li><li>CSS3</li><li>Vercel</li>
+          </ul>
+          <div class="links">
+            <a class="lnk" href="https://ludo-pearl.vercel.app" target="_blank" rel="noopener">Play it &rarr;</a>
+            <a class="lnk" href="https://github.com/CravedDrake/Ludo" target="_blank" rel="noopener">Source &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj rv">
+        <p class="proj__idx"><b>02</b> &nbsp;/&nbsp; Shipped</p>
+        <div>
+          <h3>Drone Zone</h3>
+          <p class="proj__kicker">Product catalogue web application</p>
+          <p>
+            A storefront for drone hardware, built on the Next.js App Router in
+            TypeScript. Product listings, individual detail pages for each aircraft,
+            an accessories catalogue, a learn-to-fly section and an about page.
+            The layout runs on <strong>reusable typed React components</strong>, so a
+            new product page is a new route rather than a new copy of the chrome.
+            Media-heavy pages lean on the Next.js image and font pipelines to stay fast.
+          </p>
+          <ul class="tags">
+            <li>Next.js 16</li><li>React 19</li><li>TypeScript</li><li>Tailwind CSS</li><li>App Router</li>
+          </ul>
+          <div class="links">
+            <a class="lnk" href="https://github.com/CravedDrake/Complete" target="_blank" rel="noopener">Source &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj rv">
+        <p class="proj__idx"><b>03</b> &nbsp;/&nbsp; Prototype</p>
+        <div>
+          <h3>Off-Route</h3>
+          <p class="proj__kicker">Hackathon build &mdash; KMC Hackverse</p>
+          <p>
+            A tourism companion app for Nepal, built with a small team over a
+            hackathon weekend. It surfaces <strong>under-visited destinations</strong> to
+            push travel beyond the usual Pokhara&ndash;Chitwan circuit, and runs a
+            two-sided guide marketplace where local guides register a profile and
+            tourists book them directly. Safety was the part we cared most about: an
+            emergency SOS button, plus a fallback locator that estimates a lost
+            traveller's position from <strong>cellular network data</strong> when GPS and
+            mobile data have both dropped out.
+          </p>
+          <ul class="tags">
+            <li>Mobile app</li><li>Geolocation</li><li>Cell-network fallback</li><li>Team of 4</li>
+          </ul>
+          <div class="links">
+            <span class="lnk lnk--off">Prototype &mdash; not deployed</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj rv">
+        <p class="proj__idx"><b>04</b> &nbsp;/&nbsp; Build</p>
+        <div>
+          <h3>Drone Zone Launch</h3>
+          <p class="proj__kicker">Launch site for the drone catalogue</p>
+          <p>
+            A separate Next.js and TypeScript front end for the drone-zone launch,
+            focused on the marketing surface rather than the catalogue: hero, product
+            highlights and a clean deploy pipeline to Vercel.
+          </p>
+          <ul class="tags">
+            <li>Next.js</li><li>TypeScript</li><li>Vercel</li>
+          </ul>
+          <div class="links">
+            <a class="lnk" href="https://drone-web-launch01.vercel.app" target="_blank" rel="noopener">Live &rarr;</a>
+            <a class="lnk" href="https://github.com/CravedDrake/DroneWeb-Launch01" target="_blank" rel="noopener">Source &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ experience ============ -->
+<section class="section" id="experience">
+  <div class="wrap">
+    <div class="section__head rv">
+      <h2>Experience</h2>
+      <p class="section__note">Work &amp; competition log</p>
+    </div>
+
+    <div class="log">
+      <div class="log__row rv">
+        <p class="log__when">TODO: dates</p>
+        <div>
+          <h3>Digital Marketing Intern</h3>
+          <p class="log__org">ClinicOne &mdash; healthcare technology</p>
+          <ul>
+            <li>Wrote long-form articles, website copy and video scripts, turning clinical and product detail into language patients and clinic staff actually read.</li>
+            <li>Ran on-page SEO across published pages: keyword research, meta titles and descriptions, heading structure and internal linking.</li>
+            <li>Worked to a content calendar with the marketing team, taking briefs through to publish-ready drafts.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="log__row rv">
+        <p class="log__when">TODO: date</p>
+        <div>
+          <h3>KMC Hackverse<span class="chip">Hackathon</span></h3>
+          <p class="log__org">Kathmandu Model College</p>
+          <ul>
+            <li>Built the Off-Route tourism app with a team of four across the event.</li>
+            <li>Designed the guide registration and booking flow connecting local guides with travellers.</li>
+            <li>Prototyped the offline safety layer: SOS trigger and cell-network position estimation.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ capabilities ============ -->
+<section class="section" id="skills">
+  <div class="wrap">
+    <div class="section__head rv">
+      <h2>Capabilities</h2>
+      <p class="section__note">On screen &amp; in the air</p>
+    </div>
+
+    <div class="caps rv">
+      <div class="cap">
+        <h3>Languages</h3>
+        <ul><li>JavaScript</li><li>Java</li><li>TypeScript</li><li>HTML5</li><li>CSS3</li><li>SQL</li></ul>
+      </div>
+      <div class="cap">
+        <h3>Frameworks</h3>
+        <ul><li>React</li><li>Next.js</li><li>Node.js</li><li>Tailwind CSS</li></ul>
+      </div>
+      <div class="cap">
+        <h3>Platform &amp; tools</h3>
+        <ul><li>Firebase</li><li>Vercel</li><li>Git</li><li>GitHub</li><li>npm / pnpm</li><li>ESLint</li></ul>
+      </div>
+      <div class="cap">
+        <h3>Aerial</h3>
+        <p>Professional drone pilot. Cinematography and land mapping &mdash; flight planning, framing, and post-flight processing.</p>
+      </div>
+      <div class="cap">
+        <h3>Words</h3>
+        <p>Article, web copy and video script writing. On-page SEO and keyword research from agency-side internship work.</p>
+      </div>
+      <div class="cap">
+        <h3>Spoken</h3>
+        <ul><li>Nepali &mdash; native</li><li>English &mdash; professional</li><li>Hindi &mdash; conversational</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ education ============ -->
+<section class="section" id="education">
+  <div class="wrap">
+    <div class="section__head rv">
+      <h2>Education</h2>
+      <p class="section__note">Greenfield National College, Kathmandu</p>
+    </div>
+    <div class="edu rv">
+      <div class="edu__item">
+        <span class="log__when">2024 &ndash; 2028 (expected)</span>
+        <h3>Bachelor of Computer Application</h3>
+        <p>Greenfield National College, affiliated to Tribhuvan University.</p>
+      </div>
+      <div class="edu__item">
+        <span class="log__when">2022 &ndash; 2024</span>
+        <h3>Higher Secondary (+2), Management</h3>
+        <p>Greenfield National College, Kathmandu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ contact ============ -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow rv" style="margin-bottom:20px">Open to internships, freelance builds and flight work</p>
+    <h2 class="rv">Let&rsquo;s build<br>something.</h2>
+    <p class="rv">
+      Fastest way to reach me is email. I read everything, and I reply to
+      anything that isn&rsquo;t a template.
+    </p>
+    <div class="contact__links rv">
+      <!-- TODO: replace with your real address -->
+      <a class="btn btn--solid" href="mailto:hello@amoghbhandari.com.np">hello@amoghbhandari.com.np</a>
+      <a class="btn" href="https://github.com/CravedDrake" target="_blank" rel="noopener">GitHub</a>
+      <!-- TODO: replace with your LinkedIn URL, or delete this line -->
+      <a class="btn" href="https://linkedin.com/in/your-handle" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>&copy; <span id="yr">2026</span> Amogh Bhandari</span>
+    <span>Kathmandu, Nepal &middot; 1,400 m ASL</span>
+    <span><a href="#top" style="text-decoration:none">Back to top &uarr;</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  /* ---------- topographic contour field ---------- */
+  var cv = document.getElementById("topo");
+  var ctx = cv.getContext("2d");
+  var W = 0, H = 0, cols = 0, rows = 0, cell = 26, t = 0, field = [];
+
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cols = Math.ceil(W / cell) + 1;
+    rows = Math.ceil(H / cell) + 1;
+    field = new Float32Array(cols * rows);
+  }
+
+  function sample(x, y, time) {
+    return Math.sin(x * 0.62 + time) * Math.cos(y * 0.78 - time * 0.55)
+         + 0.62 * Math.sin((x + y) * 1.05 + time * 0.8)
+         + 0.44 * Math.cos(x * 1.55 - y * 0.92 + time * 0.35);
+  }
+
+  function build(time) {
+    for (var j = 0; j < rows; j++) {
+      for (var i = 0; i < cols; i++) {
+        field[j * cols + i] = sample(i * 0.16, j * 0.16, time);
+      }
+    }
+  }
+
+  // marching squares, midpoint interpolation
+  function contour(level) {
+    ctx.beginPath();
+    for (var j = 0; j < rows - 1; j++) {
+      for (var i = 0; i < cols - 1; i++) {
+        var a = field[j * cols + i],
+            b = field[j * cols + i + 1],
+            c = field[(j + 1) * cols + i + 1],
+            d = field[(j + 1) * cols + i];
+        var idx = (a > level ? 8 : 0) | (b > level ? 4 : 0) | (c > level ? 2 : 0) | (d > level ? 1 : 0);
+        if (idx === 0 || idx === 15) continue;
+
+        var x = i * cell, y = j * cell;
+        function lerp(v1, v2) { var dv = v2 - v1; return dv === 0 ? 0.5 : (level - v1) / dv; }
+        var top    = [x + cell * lerp(a, b), y];
+        var right  = [x + cell, y + cell * lerp(b, c)];
+        var bottom = [x + cell * lerp(d, c), y + cell];
+        var left   = [x, y + cell * lerp(a, d)];
+
+        function seg(p, q) { ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); }
+
+        switch (idx) {
+          case 1: case 14: seg(left, bottom); break;
+          case 2: case 13: seg(bottom, right); break;
+          case 3: case 12: seg(left, right); break;
+          case 4: case 11: seg(top, right); break;
+          case 5: seg(left, top); seg(bottom, right); break;
+          case 6: case 9: seg(top, bottom); break;
+          case 7: case 8: seg(left, top); break;
+          case 10: seg(left, bottom); seg(top, right); break;
+        }
+      }
+    }
+    ctx.stroke();
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    build(t);
+    ctx.lineWidth = 1;
+    var levels = 13;
+    for (var k = 0; k < levels; k++) {
+      var level = -1.85 + (3.7 / (levels - 1)) * k;
+      var mid = Math.abs(level) < 0.35;
+      ctx.strokeStyle = mid ? "rgba(232,163,74,0.42)" : "rgba(99,198,182,0.20)";
+      contour(level);
+    }
+  }
+
+  var frame = 0;
+  function loop() {
+    frame++;
+    if (frame % 2 === 0) { t += 0.0035; draw(); }
+    requestAnimationFrame(loop);
+  }
+
+  function boot() {
+    resize();
+    draw();
+    if (!reduce) loop();
+  }
+
+  var rt;
+  window.addEventListener("resize", function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () { resize(); draw(); }, 180);
+  });
+  boot();
+
+  /* ---------- hero line reveal ---------- */
+  if (!reduce) {
+    var lines = document.querySelectorAll(".hero h1 .ln > i");
+    lines.forEach(function (el, n) {
+      el.style.transition = "transform .95s cubic-bezier(.16,.84,.34,1)";
+      el.style.transitionDelay = (0.12 + n * 0.11) + "s";
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { el.style.transform = "translateY(0)"; });
+      });
+    });
+  }
+
+  /* ---------- scroll reveal ---------- */
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+  document.querySelectorAll(".rv").forEach(function (el) { io.observe(el); });
+
+  /* ---------- instrument rail ---------- */
+  var sections = [
+    { id: "work",       label: "Work" },
+    { id: "experience", label: "Experience" },
+    { id: "skills",     label: "Skills" },
+    { id: "education",  label: "Education" },
+    { id: "contact",    label: "Contact" }
+  ];
+  var track = document.getElementById("track");
+  var fill = document.getElementById("fill");
+  var mark = document.getElementById("mark");
+  var ticks = sections.map(function (s) {
+    var a = document.createElement("a");
+    a.className = "rail__tick";
+    a.href = "#" + s.id;
+    a.innerHTML = "<span>" + s.label + "</span>";
+    track.appendChild(a);
+    return { el: a, id: s.id };
+  });
+
+  function place() {
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    ticks.forEach(function (tk) {
+      var node = document.getElementById(tk.id);
+      if (!node || docH <= 0) return;
+      var p = Math.min(1, Math.max(0, node.offsetTop / docH));
+      tk.el.style.top = (p * 100) + "%";
+    });
+  }
+
+  function onScroll() {
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    var p = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
+    fill.style.height = (p * 100) + "%";
+    mark.style.top = (p * 100) + "%";
+
+    var current = null, y = window.scrollY + window.innerHeight * 0.35;
+    sections.forEach(function (s) {
+      var node = document.getElementById(s.id);
+      if (node && node.offsetTop <= y) current = s.id;
+    });
+    ticks.forEach(function (tk) {
+      tk.el.setAttribute("aria-current", tk.id === current ? "true" : "false");
+    });
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", function () { place(); onScroll(); });
+  window.addEventListener("load", function () { place(); onScroll(); });
+  place(); onScroll();
+})();
+</script>
+</body>
+</html>
